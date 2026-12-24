@@ -140,20 +140,6 @@
     </div>
 </div>
 
-@if (session('booking_success'))
-<div class="bf-modal-backdrop" id="successModal">
-    <div class="bf-modal">
-        <div class="bf-modal-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round"><polyline points="4 12 9 17 20 7"/></svg>
-        </div>
-        <h2 class="bf-modal-title">Booking submitted!</h2>
-        <p class="bf-modal-sub">Awaiting admin confirmation. We'll notify you once reviewed.</p>
-        <a href="{{ route('bookings.index') }}" class="bf-btn-green">View my bookings</a>
-        <a href="{{ route('home') }}" class="bf-btn-link-red">Back to home</a>
-    </div>
-</div>
-@endif
-
 @push('scripts')
 <script>
 const services = @json($services);
@@ -394,8 +380,6 @@ if (eventDateInput) {
     eventDateInput.addEventListener('change', updateFullyBookedWarning);
 }
 
-const modal = document.getElementById('successModal');
-if (modal) modal.addEventListener('click', e => { if (e.target === modal) modal.style.display = 'none'; });
 </script>
 @endpush
 @endsection

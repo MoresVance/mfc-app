@@ -53,4 +53,33 @@
         @endif
     </div>
 </div>
+
+@if (session('booking_success'))
+<div class="bf-modal-backdrop" id="successModal" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="bf-modal">
+        <div class="bf-modal-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#2E7D4F" stroke-width="2.5" stroke-linecap="round"><polyline points="4 12 9 17 20 7"/></svg>
+        </div>
+        <h2 class="bf-modal-title" id="successTitle">Booking submitted!</h2>
+        <p class="bf-modal-sub">We will review your request. Check this page for updates on its status.</p>
+        <a href="{{ route('bookings.index') }}" class="bf-btn-green" id="successClose">View my bookings</a>
+        <a href="{{ route('home') }}" class="bf-btn-link-red">Back to home</a>
+    </div>
+</div>
+
+@push('scripts')
+<script>
+(() => {
+    const modal = document.getElementById('successModal');
+    const close = document.getElementById('successClose');
+    const hide = event => { event.preventDefault(); modal.style.display = 'none'; };
+
+    close.focus();
+    close.addEventListener('click', hide);
+    modal.addEventListener('click', event => { if (event.target === modal) hide(event); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') modal.style.display = 'none'; });
+})();
+</script>
+@endpush
+@endif
 @endsection
