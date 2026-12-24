@@ -22,7 +22,7 @@
                     <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="Email address">
                     <label for="email">Email address</label>
                     @error('email')
-                        <span class="error-message">{{ $message }}</span>
+                        <span class="error-message" role="alert">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -35,7 +35,7 @@
                         </svg>
                     </button>
                     @error('password')
-                        <span class="error-message">{{ $message }}</span>
+                        <span class="error-message" role="alert">{{ $message }}</span>
                     @enderror
                 </div>
 

@@ -120,7 +120,7 @@ body {
 .form-group label {
     position: absolute;
     left: 16px;
-    top: 50%;
+    top: 26px;
     transform: translateY(-50%);
     color: #9ca3af;
     font-size: 16px;
@@ -151,7 +151,7 @@ body {
 .password-toggle {
     position: absolute;
     right: 16px;
-    top: 50%;
+    top: 26px;
     transform: translateY(-50%);
     background: none;
     border: none;
@@ -376,14 +376,7 @@ body {
     font-size: 12px;
     font-weight: 500;
     margin-top: 6px;
-    opacity: 0;
-    transform: translateY(-4px);
-    transition: all 0.2s ease;
-}
-
-.error-message.show {
-    opacity: 1;
-    transform: translateY(0);
+    display: block;
 }
 
 .form-group.error input {
@@ -478,18 +471,23 @@ body {
     }
     
     .form-group input {
-        padding: 12px 12px 4px 12px;
+        padding: 19px 12px 5px 14px;
         font-size: 14px;
         border-radius: 8px;
     }
     
     .form-group label {
         font-size: 13px;
+        top: 23px;
+    }
+
+    .password-toggle {
+        top: 23px;
     }
     
     .form-group input:focus + label,
     .form-group input:not(:placeholder-shown) + label {
-        top: 6px;
+        top: 4px;
         font-size: 11px;
     }
     

@@ -22,7 +22,7 @@
                     <input type="text" id="name" name="name" value="{{ old('name') }}" required autocomplete="name" placeholder="Full name">
                     <label for="name">Full name</label>
                     @error('name')
-                        <span class="error-message">{{ $message }}</span>
+                        <span class="error-message" role="alert">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -30,7 +30,7 @@
                     <input type="email" id="email" name="email" value="{{ old('email') }}" required autocomplete="email" placeholder="Email address">
                     <label for="email">Email address</label>
                     @error('email')
-                        <span class="error-message">{{ $message }}</span>
+                        <span class="error-message" role="alert">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -43,7 +43,7 @@
                         </svg>
                     </button>
                     @error('password')
-                        <span class="error-message">{{ $message }}</span>
+                        <span class="error-message" role="alert">{{ $message }}</span>
                     @enderror
                 </div>
 
@@ -51,7 +51,7 @@
                     <input type="password" id="password_confirmation" name="password_confirmation" required autocomplete="new-password" placeholder="Confirm password">
                     <label for="password_confirmation">Confirm password</label>
                     @error('password_confirmation')
-                        <span class="error-message">{{ $message }}</span>
+                        <span class="error-message" role="alert">{{ $message }}</span>
                     @enderror
                 </div>
 
