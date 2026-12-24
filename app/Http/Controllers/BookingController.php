@@ -162,6 +162,7 @@ class BookingController extends Controller
             ->bookings()
             ->with(['services', 'paymentProof'])
             ->latest()
+            ->latest('id')
             ->paginate(10);
 
         return view('booking.index', [

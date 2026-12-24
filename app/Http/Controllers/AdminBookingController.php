@@ -21,11 +21,12 @@ class AdminBookingController extends Controller
             ->when($search !== '', function ($query) use ($search): void {
 
                 $query->where(function ($subQuery) use ($search): void {
-                    $subQuery->where('contact_name', 'like', '%' . $search . '%')
-                        ->orWhere('contact_email', 'like', '%' . $search . '%');
+                    $subQuery->whereLike('contact_name', '%' . $search . '%')
+                        ->orWhereLike('contact_email', '%' . $search . '%');
                 });
             })
             ->latest()
+            ->latest('id')
             ->paginate(20)
             ->withQueryString();
 

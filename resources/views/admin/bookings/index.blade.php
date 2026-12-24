@@ -25,7 +25,7 @@
     </form>
 
     <div class="ab-list">
-        @foreach ($bookings as $booking)
+        @forelse ($bookings as $booking)
             <a href="{{ route('admin.bookings.show', $booking) }}" class="ab-card ab-item">
                 <div class="ab-item-head">
                     <div>
@@ -35,7 +35,13 @@
                     <div class="ab-status ab-status--{{ $booking->status }}">{{ str_replace('_', ' ', $booking->status) }}</div>
                 </div>
             </a>
-        @endforeach
+        @empty
+            <div class="ab-card ab-empty">No bookings found.</div>
+        @endforelse
+    </div>
+
+    <div class="ab-pagination">
+        {{ $bookings->links() }}
     </div>
 
 </div>
