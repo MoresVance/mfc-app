@@ -177,15 +177,47 @@ footer {
   }
 }
 
+.nav-menu-btn { display: none; }
+
 @media (max-width: 860px) {
   .nav {
     padding: 0 8px;
     height: 48px;
   }
 
-  .nav-links {
-    display: none; /* hide centered links on small screens */
+  /* The links become a drop-down, opened by the menu button */
+  .nav-links { display: none; }
+
+  .nav.is-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    top: 100%;
+    left: 0;
+    right: 0;
+    transform: none;
+    background: var(--red);
+    border-top: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
   }
+
+  .nav-links a { display: block; padding: 14px 20px; font-size: 16px; }
+  .nav-links a:hover, .nav-links a.active { border-bottom: 0; background: var(--red-dark); }
+
+  .nav-menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .nav-menu-btn span { height: 2px; background: var(--white); border-radius: 2px; }
 
   .nav-brand .logo { width: 50px; height: 24px; background-size: contain; }
   .nav-brand { gap: 6px; }
