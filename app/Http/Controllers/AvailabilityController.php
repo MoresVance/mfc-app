@@ -90,7 +90,8 @@ class AvailabilityController extends Controller
     private function resolveMonth(string $month): Carbon
     {
         try {
-            return Carbon::createFromFormat('Y-m', $month)->startOfMonth();
+            // "!" starts from day 1. Without it, today's day is used, and Feb 31 becomes March.
+            return Carbon::createFromFormat('!Y-m', $month);
         } catch (\Throwable) {
             return Carbon::now()->startOfMonth();
         }
