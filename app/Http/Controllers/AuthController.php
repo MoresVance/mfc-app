@@ -7,6 +7,8 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -24,12 +26,24 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
+        // Five wrong passwords per minute for one email from one address.
+        $limitKey = 'login:' . Str::lower($credentials['email']) . '|' . $request->ip();
+
+        if (RateLimiter::tooManyAttempts($limitKey, 5)) {
+            throw ValidationException::withMessages([
+                'email' => 'Too many login attempts. Please try again in ' . RateLimiter::availableIn($limitKey) . ' seconds.',
+            ]);
+        }
+
         if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+            RateLimiter::hit($limitKey, 60);
+
             throw ValidationException::withMessages([
                 'email' => 'The provided credentials do not match our records.',
             ]);
         }
 
+        RateLimiter::clear($limitKey);
         $request->session()->regenerate();
 
         $user = $request->user();

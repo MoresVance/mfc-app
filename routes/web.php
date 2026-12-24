@@ -9,9 +9,9 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'home')->name('home');
 Route::get('/booking', fn () => redirect()->route('bookings.create'))->name('booking');
 Route::get('/login', [AuthController::class, 'createLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login'])->name('login.store');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:30,1')->name('login.store');
 Route::get('/signup', [AuthController::class, 'createRegister'])->name('signup');
-Route::post('/signup', [AuthController::class, 'register'])->name('signup.store');
+Route::post('/signup', [AuthController::class, 'register'])->middleware('throttle:10,1')->name('signup.store');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/availability', [AvailabilityController::class, 'index'])->name('availability');
 
