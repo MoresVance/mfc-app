@@ -21,6 +21,7 @@ Route::middleware('auth')->group(function (): void {
 	Route::post('/bookings', [BookingController::class, 'store'])->name('bookings.store');
 	Route::get('/bookings/{booking}', [BookingController::class, 'show'])->name('bookings.show');
 	Route::post('/bookings/{booking}/upload-payment', [BookingController::class, 'uploadPayment'])->name('bookings.upload-payment');
+	Route::get('/bookings/{booking}/payment-proof', [BookingController::class, 'paymentProof'])->name('bookings.payment-proof');
 });
 
 Route::middleware(['auth', 'admin'])

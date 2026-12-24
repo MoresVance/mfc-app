@@ -12,7 +12,9 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class BookingController extends Controller
 {
@@ -182,21 +184,48 @@ class BookingController extends Controller
     {
         abort_unless($booking->user_id === auth()->id(), 403);
 
-        $path = $request->file('payment_file')->store('payment_proofs', 'public');
+        if (! $booking->acceptsPaymentProof()) {
+            return back()->withErrors([
+                'payment_file' => 'This booking is ' . $booking->status . ', so it does not accept a payment proof.',
+            ]);
+        }
 
-        PaymentProof::updateOrCreate(
-            ['booking_id' => $booking->id],
-            [
-                'file_path' => $path,
-                'uploaded_at' => now(),
-                'verified_at' => null,
-            ]
-        );
+        $oldPath = $booking->paymentProof?->file_path;
+        $path = $request->file('payment_file')->store('payment_proofs', PaymentProof::DISK);
 
-        $booking->update([
-            'status' => Booking::STATUS_AWAITING_PAYMENT,
-        ]);
+        abort_if($path === false, 500, 'The file could not be saved.');
+
+        DB::transaction(function () use ($booking, $path): void {
+            PaymentProof::updateOrCreate(
+                ['booking_id' => $booking->id],
+                [
+                    'file_path' => $path,
+                    'uploaded_at' => now(),
+                    'verified_at' => null,
+                ]
+            );
+
+            $booking->update(['status' => Booking::STATUS_AWAITING_PAYMENT]);
+        });
+
+        if ($oldPath) {
+            Storage::disk(PaymentProof::DISK)->delete($oldPath);
+        }
 
         return back()->with('success', 'Payment proof uploaded successfully.');
+    }
+
+    public function paymentProof(Request $request, Booking $booking): StreamedResponse
+    {
+        abort_unless($booking->user_id === $request->user()->id || $request->user()->isAdmin(), 403);
+
+        $path = $booking->paymentProof?->file_path;
+
+        abort_unless($path && Storage::disk(PaymentProof::DISK)->exists($path), 404);
+
+        return Storage::disk(PaymentProof::DISK)->response($path, null, [
+            'X-Content-Type-Options' => 'nosniff',
+            'Cache-Control' => 'private, no-store',
+        ]);
     }
 }

@@ -10,6 +10,9 @@ class PaymentProof extends Model
 {
     use HasFactory;
 
+    /** Private storage: files are only reachable through the bookings.payment-proof page. */
+    public const DISK = 'local';
+
     protected $fillable = [
         'booking_id',
         'file_path',

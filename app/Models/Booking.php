@@ -54,6 +54,16 @@ class Booking extends Model
         return $this->hasOne(PaymentProof::class);
     }
 
+    /** Closed or already confirmed bookings must not go back to "awaiting payment". */
+    public function acceptsPaymentProof(): bool
+    {
+        return in_array($this->status, [
+            self::STATUS_PENDING,
+            self::STATUS_APPROVED,
+            self::STATUS_AWAITING_PAYMENT,
+        ], true);
+    }
+
     public function subtotal(): int
     {
         return (int) $this->services->sum(function (Service $service): int {

@@ -46,7 +46,7 @@
         @endif
 
         @if ($booking->paymentProof)
-            <div class="bd-row"><span class="bd-label">Payment proof:</span> <span>{{ $booking->paymentProof->file_path }}</span></div>
+            <div class="bd-row"><span class="bd-label">Payment proof:</span> <span><a href="{{ route('bookings.payment-proof', $booking) }}" target="_blank" class="bd-link">View file</a> (uploaded {{ $booking->paymentProof->uploaded_at->format('M j, Y g:i A') }})</span></div>
         @endif
     </div>
 
