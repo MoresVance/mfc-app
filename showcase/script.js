@@ -90,10 +90,13 @@ $('copy').addEventListener('click', async () => {
 });
 
 // The floating bar points down to the list, so hide it once the list is reached.
-new IntersectionObserver(([entry]) => {
-  const reached = entry.isIntersecting || entry.boundingClientRect.top < 0;
+function placeBar() {
+  const reached = $('list').getBoundingClientRect().top < innerHeight - 120;
   $('bar').style.visibility = reached ? 'hidden' : 'visible';
-}).observe($('list'));
+}
+addEventListener('scroll', placeBar, { passive: true });
+addEventListener('resize', placeBar);
+placeBar();
 
 const now = new Date();
 $('date').min = new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
