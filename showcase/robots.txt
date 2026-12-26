@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mfc-balloons.pages.dev/sitemap.xml
