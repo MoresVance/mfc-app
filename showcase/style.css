@@ -204,6 +204,55 @@ footer p { margin-top: .5rem; }
   #copy:hover { background: var(--red-deep); }
 }
 
+/* Movement. The "reduce motion" rule at the end switches all of it off. */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.shine { stroke: var(--shine, inherit); }
+.hero-bunch, .bunch, input:checked + .balloon, .is-flying { --shine: rgb(255 255 255 / .75); }
+.total { font-variant-numeric: tabular-nums; }
+
+.hero { position: relative; overflow: hidden; }
+/* The bunch shares the photo's place in the grid, so it never moves the photo or the text */
+.hero-text { grid-area: 1 / 1; }
+.hero-photo { grid-area: 2 / 1; }
+.hero-bunch { position: relative; grid-area: 2 / 1; align-self: end; justify-self: end; display: flex; align-items: flex-end; padding: 0 1rem .75rem; pointer-events: none; }
+.hero-bunch .balloon { width: 2.9rem; height: 4.1rem; margin-left: -.8rem; fill: var(--c); stroke: var(--c); transform: rotate(var(--tilt)); transform-origin: 50% 100%; cursor: pointer; pointer-events: auto; }
+.hero-bunch .balloon:nth-child(1) { --tilt: -16deg; }
+.hero-bunch .balloon:nth-child(2) { --tilt: -7deg; margin-bottom: 1rem; }
+.hero-bunch .balloon:nth-child(3) { --tilt: 0deg; margin-bottom: 1.6rem; }
+.hero-bunch .balloon:nth-child(4) { --tilt: 8deg; margin-bottom: 1rem; }
+.hero-bunch .balloon:nth-child(5) { --tilt: 17deg; }
+@media (min-width: 60rem) {
+  .hero-photo { grid-area: 1 / 2; }
+  .hero-bunch { grid-area: 1 / 2; justify-self: start; margin-left: .25rem; padding: 0 0 1rem; }
+  .hero-bunch .balloon { width: 5rem; height: 7.1rem; margin-left: -1.5rem; }
+}
+
+.fx-layer { position: fixed; inset: 0; z-index: 7; overflow: hidden; pointer-events: none; }
+.confetti { position: absolute; width: 8px; height: 12px; border-radius: 2px; }
+.balloon.is-flying { position: absolute; fill: var(--c); stroke: var(--c); transition: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-waiting { opacity: 0; }
+  .is-waiting:focus-within, .is-waiting:focus { opacity: 1; }
+  .btn { transition: background-color .15s, transform .15s; }
+  .btn:active { transform: scale(.95); }
+  .item { transition: background-color .15s; }
+  .item:active .balloon { transform: scale(.65); }
+  .bar { animation: bar-up .35s cubic-bezier(.3, 1.4, .5, 1); }
+  figure img { transition: transform .35s ease-out; }
+  /* Questions open smoothly where the browser knows how; elsewhere they just open */
+  :root { interpolate-size: allow-keywords; }
+  .faq details::details-content { height: 0; overflow: clip; transition: height .25s ease-out, content-visibility .25s allow-discrete; }
+  .faq details[open]::details-content { height: auto; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .item:hover .balloon { transform: scale(.9) rotate(-8deg); }
+  .item:hover input:checked + .balloon { transform: scale(1.15) rotate(-8deg); }
+  figure:hover img { transform: scale(1.02) rotate(-.6deg); }
+}
+@media print { .is-waiting { opacity: 1; } }
+@keyframes bar-up { from { transform: translateY(150%); } }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
