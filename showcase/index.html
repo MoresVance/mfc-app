@@ -62,7 +62,7 @@
                 <h1 class="hero-title">MFC Balloons &amp; Party Needs</h1>
                 <p class="hero-sub">Affordable balloon decors, food carts &amp; party entertainment in Tacloban City.</p>
                 <div class="hero-cta">
-                    <a href="#contact" class="btn btn-primary" id="start-booking">Start booking</a>
+                    <a href="#contact" class="btn btn-primary js-open-list" id="start-booking">Start booking</a>
                     <a class="btn btn-outline-white" href="#packages-section">View services</a>
                 </div>
             </div>
@@ -111,7 +111,7 @@
                 complete party solutions — from stunning balloon decorations to delicious food carts
                 and professional entertainment. We customize every detail around your theme and venue.</p>
             <div class="value-cta">
-                <a href="#contact" class="btn btn-primary">Start booking</a>
+                <a href="#contact" class="btn btn-primary js-open-list">Start booking</a>
                 <a class="btn btn-outline" href="https://web.facebook.com/profile.php?id=100057537996091&amp;sk=photos" target="_blank" rel="noopener">View our work</a>
             </div>
         </section>
@@ -373,7 +373,6 @@
         </div>
         <div class="footer-col">
             <h4>Contact Us</h4>
-            <p id="asking" class="asking" role="status" hidden></p>
             <p>📞 <a href="tel:+639209687403">0920 968 7403</a></p>
             <p>💬 <a id="text-us" href="sms:+639209687403">Send us a text</a></p>
             <p>📍 Tacloban City, Leyte, Philippines</p>
@@ -386,18 +385,39 @@
     <div class="footer-bottom">© 2026 MFC Balloons &amp; Party Needs. All rights reserved.</div>
 </footer>
     
-    <script>
-document.querySelectorAll('.pkg-card .btn-block').forEach(link => {
-    link.addEventListener('click', () => {
-        const service = link.closest('.pkg-card').querySelector('h3').textContent.trim();
-        const asking = document.getElementById('asking');
-        asking.textContent = `You are asking about: ${service}`;
-        asking.hidden = false;
-        document.getElementById('text-us').href =
-            'sms:+639209687403?&body=' + encodeURIComponent(`Hi MFC! I would like to ask about: ${service}. My event date is `);
-    });
-});
-</script>
+    <button type="button" class="list-open" id="listOpen" hidden>
+        <span id="listOpenText"></span>
+        <strong id="listOpenTotal"></strong>
+    </button>
+
+    <dialog class="list-dialog" id="listDialog" aria-labelledby="listTitle">
+        <div class="list-body">
+            <div class="list-head">
+                <h2 id="listTitle">My list</h2>
+                <button type="button" class="list-close js-close-list" id="listClose" aria-label="Close">&times;</button>
+            </div>
+
+            <div id="listEmpty">
+                <p>Your list is empty. Tap <strong>Book this</strong> or <strong>Request quote</strong> on anything you like and it will show up here.</p>
+                <a href="#packages-section" class="btn btn-primary btn-block js-close-list">See services</a>
+            </div>
+
+            <div id="listFilled" hidden>
+                <ul class="list-items" id="listItems"></ul>
+                <p class="list-total"><span>Estimate</span> <span id="listTotal" aria-live="polite"></span></p>
+                <div class="list-fields">
+                    <label>Event date <input type="date" id="listDate"></label>
+                    <label>Venue <input type="text" id="listVenue" maxlength="80" placeholder="Barangay or venue name"></label>
+                </div>
+                <button type="button" class="btn-fb list-send" id="listCopy">Copy list and open Facebook</button>
+                <a class="btn btn-outline list-send" id="listText" href="sms:+639209687403">Send as a text</a>
+                <p class="list-status" id="listStatus" role="status"></p>
+                <p class="list-note">This is an estimate, not a booking yet. We will confirm the final price and the date with you.</p>
+            </div>
+        </div>
+    </dialog>
+
+    <script src="/assets/js/list.js"></script>
 <script>
 (() => {
     const nav = document.getElementById('mainNav');
