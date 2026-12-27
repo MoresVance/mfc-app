@@ -22,6 +22,7 @@
             <link rel="stylesheet" href="/assets/css/header-footer.css">
             <link rel="stylesheet" href="/assets/css/home.css">
     <link rel="stylesheet" href="/assets/css/showcase.css">
+    <link rel="stylesheet" href="/assets/css/animate.css">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -404,7 +405,7 @@
 
             <div id="listFilled" hidden>
                 <ul class="list-items" id="listItems"></ul>
-                <p class="list-total"><span>Estimate</span> <span id="listTotal" aria-live="polite"></span></p>
+                <p class="list-total"><span>Estimate</span> <span id="listTotal" aria-hidden="true"></span><span class="sr-only" id="listTotalSay" aria-live="polite"></span></p>
                 <div class="list-fields">
                     <label>Event date <input type="date" id="listDate"></label>
                     <label>Venue <input type="text" id="listVenue" maxlength="80" placeholder="Barangay or venue name"></label>
@@ -418,6 +419,7 @@
     </dialog>
 
     <script src="/assets/js/list.js"></script>
+    <script src="/assets/js/animate.js"></script>
 <script>
 (() => {
     const nav = document.getElementById('mainNav');

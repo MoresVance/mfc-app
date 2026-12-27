@@ -34,15 +34,41 @@
         return (from ? 'from ' : '') + peso(price * quantity);
     };
 
-    const totalText = () => {
+    function total() {
         let sum = 0;
         let from = false;
         list.forEach((quantity, name) => {
             sum += services.get(name).price * quantity;
             from = from || services.get(name).from;
         });
-        return (from ? 'from ' : '') + peso(sum);
-    };
+        return { sum, prefix: from ? 'from ' : '' };
+    }
+
+    const totalText = () => total().prefix + peso(total().sum);
+
+    // The total on screen counts up or down to the new amount.
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    let shown = null;
+    let frame;
+    function showTotal() {
+        const { sum, prefix } = total();
+        const start = shown;
+        const began = performance.now();
+        const write = amount => {
+            shown = amount;
+            $('listTotal').textContent = $('listOpenTotal').textContent = prefix + peso(amount);
+        };
+        const step = now => {
+            const part = Math.min(1, Math.max(0, (now - began) / 400));
+            write(Math.round(start + (sum - start) * part));
+            if (part < 1) frame = requestAnimationFrame(step);
+        };
+        cancelAnimationFrame(frame);
+        if (start === null || start === sum || calm.matches) write(sum);
+        else frame = requestAnimationFrame(step);
+        // Screen readers hear only the final amount, not every number on the way.
+        $('listTotalSay').textContent = totalText();
+    }
 
     function message() {
         const lines = ['Hi MFC! I would like to ask about a party.'];
@@ -100,11 +126,10 @@
         $('listItems').replaceChildren(...[...list].map(row));
         $('listEmpty').hidden = list.size > 0;
         $('listFilled').hidden = list.size === 0;
-        $('listTotal').textContent = totalText();
 
         $('listOpen').hidden = list.size === 0;
         $('listOpenText').textContent = `My list (${list.size})`;
-        $('listOpenTotal').textContent = totalText();
+        showTotal();
 
         services.forEach(({ button, label }, name) => {
             const added = list.has(name);
@@ -136,6 +161,7 @@
             if (list.has(name)) return openList();
             list.set(name, 1);
             render();
+            document.dispatchEvent(new CustomEvent('list:add', { detail: button }));
         });
     });
 
@@ -169,6 +195,7 @@
         try {
             await copying;
             $('listStatus').textContent = 'List copied! On Facebook, tap Message and paste it.';
+            document.dispatchEvent(new Event('list:copied'));
         } catch {
             $('listStatus').textContent = 'The list could not be copied. Please text or call us instead.';
         }

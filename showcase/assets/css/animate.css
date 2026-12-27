@@ -1,0 +1,69 @@
+/* Movement only. Colors and layout live in the other files. */
+.list-total, .list-open { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-waiting { opacity: 0; }
+
+  /* Cards */
+  .pkg-img img { transition: transform 0.4s ease-out; }
+  .pkg-card:active { transform: scale(0.985); transition-duration: 0.1s; }
+
+  /* Category icons */
+  .cat-item:hover .cat-icon, .cat-item:active .cat-icon { animation: icon-bounce 0.5s ease-out; }
+
+  /* List pop-up. Browsers that do not know these rules just open it at once. */
+  .list-dialog, .list-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out, overlay 0.2s allow-discrete, display 0.2s allow-discrete;
+  }
+  /* Safari and Firefox need the fixed position to keep it in place while it closes. */
+  .list-dialog { position: fixed; inset: 0; z-index: 110; transform: translateY(24px) scale(0.97); }
+  .list-dialog:not([open]), .list-dialog:not([open])::backdrop { pointer-events: none; }
+  .list-dialog[open], .list-dialog[open]::backdrop { opacity: 1; transform: none; transition-duration: 0.28s; }
+  @starting-style {
+    .list-dialog[open], .list-dialog[open]::backdrop { opacity: 0; }
+    .list-dialog[open] { transform: translateY(24px) scale(0.97); }
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .pkg-card:hover .pkg-img img { transform: scale(1.06); }
+}
+@media print { .is-waiting { opacity: 1; transition: none; } }
+
+@keyframes icon-bounce {
+  35% { transform: translateY(-10px) scale(1.08); }
+  65% { transform: translateY(0) scale(0.96); }
+  85% { transform: translateY(-3px); }
+}
+
+/* Balloons in the top banner. They sit behind the text and buttons. */
+.hero-content { position: relative; z-index: 1; pointer-events: none; }
+.hero-content > * { pointer-events: auto; }
+.hero-balloons { position: absolute; inset: 0; overflow: hidden; }
+.balloon { position: absolute; display: block; width: 60px; }
+.balloon svg { display: block; width: 100%; }
+.hero-balloons .balloon { width: clamp(54px, 6vw, 84px); cursor: pointer; }
+.hero-balloons .balloon:nth-child(1) { left: 4%; top: 16%; }
+.hero-balloons .balloon:nth-child(2) { right: 4%; top: 12%; }
+.hero-balloons .balloon:nth-child(3) { left: 11%; top: 38%; }
+.hero-balloons .balloon:nth-child(4) { right: 11%; top: 36%; }
+.hero-balloons .balloon:nth-child(5) { left: 3%; top: 60%; }
+.hero-balloons .balloon:nth-child(6) { right: 3%; top: 62%; }
+
+/* Flying balloon and confetti */
+.fx-layer { position: fixed; inset: 0; z-index: 95; overflow: hidden; pointer-events: none; }
+.balloon--flying { width: 30px; }
+.confetti { position: absolute; width: 8px; height: 12px; border-radius: 2px; }
+
+/* Tablets and phones: fewer, smaller balloons in the top corners, clear of the text */
+@media (max-width: 1200px) {
+  .hero-balloons .balloon { width: clamp(26px, 5vw, 48px); }
+  .hero-balloons .balloon:nth-child(1) { left: 3%; top: 2%; }
+  .hero-balloons .balloon:nth-child(2) { right: 3%; top: 1%; }
+  .hero-balloons .balloon:nth-child(3) { left: 13%; top: 0; }
+  .hero-balloons .balloon:nth-child(4) { right: 13%; top: 1.5%; }
+  .hero-balloons .balloon:nth-child(n+5) { display: none; }
+}
+/* No free space around the text on very small or sideways phones */
+@media (max-width: 340px), (max-width: 1200px) and (max-height: 640px) { .hero-balloons { display: none; } }
