@@ -84,6 +84,7 @@
     ], { duration: 2000 + i * 200, delay: i * 130, easing: 'ease-out', fill: 'backwards', composite: 'add' });
     item.addEventListener('click', () => {
       burst(item, 24);
+      document.dispatchEvent(new Event('balloon:pop'));
       item.style.visibility = 'hidden';
     });
   });
