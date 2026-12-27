@@ -1,58 +1,65 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# MFC Balloons & Party Needs
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Website for a balloon and party rental business in Tacloban City, Philippines.
 
-## About Laravel
+## The three versions
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+| Version | Branch | What it is |
+|---|---|---|
+| Original design | [`feat/static-site`](https://github.com/MoresVance/mfc-app/tree/feat/static-site) | Simple website, no database |
+| Redesign | [`redesign/showcase`](https://github.com/MoresVance/mfc-app/tree/redesign/showcase) | Same business, new look, no database |
+| Older app | [`main`](https://github.com/MoresVance/mfc-app/tree/main) | Laravel app with accounts and bookings |
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+The first two are the ones being worked on. Their website is in the `showcase` folder. The other folders belong to the older app.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Run the two websites on your computer
 
-## Learning Laravel
+**1. Install once:** [Git](https://git-scm.com/downloads) and [Node.js](https://nodejs.org) (choose LTS).
+On Windows, use **Command Prompt** for the steps below. PowerShell sometimes blocks `npx`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**2. Download both versions** into two folders:
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+git clone -b feat/static-site https://github.com/MoresVance/mfc-app.git mfc-original
+git clone -b redesign/showcase https://github.com/MoresVance/mfc-app.git mfc-redesign
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+**3. Run the original design:**
 
-## Contributing
+```
+cd mfc-original
+npx --yes serve showcase -l 8020
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Open http://localhost:8020
 
-## Code of Conduct
+**4. Run the redesign** in a second window, starting from the folder you used in step 2:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```
+cd mfc-redesign
+npx --yes serve showcase -l 8021
+```
 
-## Security Vulnerabilities
+Open http://localhost:8021
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Keep both windows open while you work. Press **Ctrl + C** to stop.
+Do not open `index.html` by double-clicking it: the styles and pictures will not load.
 
-## License
+## Save your work to GitHub
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+You need to be invited to this repository first. Then, inside the folder you changed:
+
+```
+git pull
+git add showcase
+git commit -m "Say what changed"
+git push
+```
+
+- Run `git pull` before you start working too, so you have the newest version.
+- After changing a style or script file, raise the `?v=` number on **all** those links in `showcase/index.html` (for example `?v=5` to `?v=6`). Otherwise visitors may still see the old version.
+- Never commit passwords, keys or `.env` files. This repository is public.
+
+## The older app
+
+It needs PHP 8.3 or newer, Composer, Node.js and a PostgreSQL database. Settings go in a `.env` file: copy `.env.example` and fill it in. You do not need any of this for the two websites above.
