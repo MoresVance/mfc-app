@@ -22,7 +22,7 @@
             });
         }, { rootMargin: '0px 0px -40px' });
 
-        document.querySelectorAll('.value-section > *, .packages-section > h2, .section-sub, .pkg-card').forEach(item => {
+        document.querySelectorAll('.value-section > *, .packages-section > h2, .section-sub, .pkg-card, .work-photo, .step, .faq-list').forEach(item => {
             // Only hide what the visitor cannot see yet, so nothing blinks.
             if (item.getBoundingClientRect().top < innerHeight) return;
             item.classList.add('is-waiting');
