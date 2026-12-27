@@ -85,7 +85,8 @@
         item.addEventListener('click', () => {
             const box = item.getBoundingClientRect();
             confetti(box.left + box.width / 2, box.top + box.height * .3, 24);
-            item.remove();
+            // Hide, not remove: the CSS places balloons by their order, so removing one would move the rest.
+            item.style.visibility = 'hidden';
         });
     }
     hero.prepend(sky);
