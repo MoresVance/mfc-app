@@ -4,6 +4,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .is-waiting { opacity: 0; }
+  .is-waiting:focus-within { opacity: 1; }
 
   /* Cards */
   .pkg-img img { transition: transform 0.4s ease-out; }

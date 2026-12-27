@@ -145,12 +145,17 @@
 
     // Copy right inside the click, before Facebook opens and takes over the screen.
     async function copy(text) {
+        const button = document.activeElement;
         const area = document.createElement('textarea');
         area.value = text;
+        area.readOnly = true;
+        // 16px text stops iPhones from zooming in on the box.
+        area.style.cssText = 'position:fixed;top:0;opacity:0;font-size:16px';
         dialog.append(area);
         area.select();
         const copied = document.execCommand('copy');
         area.remove();
+        button?.focus({ preventScroll: true });
         if (!copied) await navigator.clipboard.writeText(text);
     }
 
