@@ -1,5 +1,5 @@
 // Three soft sounds: a balloon pops, something is added to the list, the list is copied.
-// They only play after a tap, and the speaker button at the top turns them off.
+// They only play after a tap, and the switch at the bottom of the page turns them off.
 // The page works the same if this file does not load.
 (() => {
     const FOLDER = '/assets/sounds/';
@@ -55,17 +55,11 @@
     document.addEventListener('list:copied', () => setTimeout(copied, 200));
     document.addEventListener('visibilitychange', () => { if (waiting) copied(); });
 
+    // The switch is a small text button at the bottom of the page.
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'sound-btn';
-    button.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-        + '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path class="is-on" d="M15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/><path class="is-off" d="M16 9.500l5 5M21 9.500l-5 5"/></svg>';
-    const show = () => {
-        button.classList.toggle('is-muted', !on);
-        button.setAttribute('aria-pressed', String(on));
-        button.title = on ? 'Sound is on' : 'Sound is off';
-    };
-    button.setAttribute('aria-label', 'Sound');
+    button.className = 'sound-switch';
+    const show = () => { button.textContent = on ? 'Turn sound off' : 'Turn sound on'; };
     button.addEventListener('click', () => {
         on = !on;
         try { localStorage.setItem(SAVE_KEY, on ? 'on' : 'off'); } catch { /* Still works, just not saved. */ }
@@ -73,5 +67,5 @@
         play('add');
     });
     show();
-    document.querySelector('.nav-actions').prepend(button);
+    document.querySelector('.footer-bottom').append(' · ', button);
 })();

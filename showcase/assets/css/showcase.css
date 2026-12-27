@@ -62,8 +62,5 @@ a.cat-item { color: inherit; text-decoration: none; }
 /* Most computers cannot send a text */
 @media (hover: hover) and (pointer: fine) { .list-dialog a.list-send { display: none; } }
 
-/* Sound on or off, in the top bar */
-.sound-btn { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--white); cursor: pointer; }
-.sound-btn:hover { background: var(--red-dark); }
-.sound-btn .is-off, .sound-btn.is-muted .is-on { display: none; }
-.sound-btn.is-muted .is-off { display: inline; }
+/* Sound on or off, at the bottom of the page */
+.sound-switch { min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
